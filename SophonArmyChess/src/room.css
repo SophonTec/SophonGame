@@ -1,0 +1,65 @@
+a.room-join {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 20px;
+  padding: 6px 12px;
+  min-height: 32px;
+  background: #1c5647;
+  color: #fffdf4;
+  text-decoration: none;
+  font:
+    600 13px/1.35 system-ui,
+    sans-serif;
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+a.room-join:hover {
+  background: #113e33;
+  color: white;
+  text-decoration: underline;
+}
+a.room-join:focus-visible {
+  outline: 3px solid #d79a39;
+  outline-offset: 2px;
+}
+a.room-join span:last-child,
+html:is([data-player="guardian"], [data-player="student"])
+  a.room-join
+  span:first-child {
+  display: none;
+}
+html:is([data-player="guardian"], [data-player="student"])
+  a.room-join
+  span:last-child {
+  display: inline;
+}
+@media (max-width: 540px) {
+  a.room-join {
+    font-size: 12px;
+    min-height: 30px;
+    padding: 5px 8px;
+  }
+}
+
+.tools a.room-join {
+  margin-right: 5px;
+}
+@media (max-width: 500px) {
+  .head-row .tools {
+    margin-left: auto;
+  }
+  .head-row .tools .room-join {
+    margin: 0 4px 0 0;
+  }
+}
+@media (min-width: 861px) and (max-width: 1120px) {
+  .head-row .tools {
+    gap: 5px;
+  }
+  .head-row .tools i,
+  .head-row .tools button.round span {
+    display: none;
+  }
+}

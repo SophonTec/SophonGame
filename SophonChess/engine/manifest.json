@@ -1,0 +1,16 @@
+{
+  "engine": "stockfish",
+  "version": "sf_19",
+  "release_url": "https://github.com/official-stockfish/Stockfish/releases/tag/sf_19",
+  "url": "https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-linux-x86-64-universal.tar.gz",
+  "sha256": "9defc0d4e55d49c65a6d042f3e571a39fcea499ade6dbe741b53b8c65e03611f",
+  "archive": "tar.gz",
+  "license": "GPL-3.0",
+  "network": "embedded; inspect EvalFile after verified installation",
+  "source_commit": "edb0d9db6731067ec50ce619ff372b463bc4dd5d",
+  "source_url": "https://github.com/official-stockfish/Stockfish/tree/edb0d9db6731067ec50ce619ff372b463bc4dd5d",
+  "network_name": "nn-1a298aa575a0.nnue",
+  "network_license": "CC0-1.0",
+  "network_license_url": "https://github.com/official-stockfish/networks/blob/master/LICENSE",
+  "binary_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"
+}

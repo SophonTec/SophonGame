@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 720" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="wash" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#bed1a6" stop-opacity=".22"/><stop offset="1" stop-color="#77b090" stop-opacity="0"/></linearGradient>
+ <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffc578" stop-opacity=".57"/><stop offset="1" stop-color="#d69757" stop-opacity=".05"/></linearGradient>
+ <g id="branch" fill="#a4c9a9"><path d="M0 0Q80 4 162 -65Q132 -10 0 0"/><path d="M37 -6Q82 2 144 53Q79 34 37 -6M66 -19Q97 -65 172 -104Q138 -48 66 -19M98 -30Q166 -52 218 -38Q144 -21 98 -30M119 -37Q172 -35 216 8Q150 -9 119 -37M39 -7Q59 -57 101 -77Q78 -32 39 -7"/></g>
+ <g id="mist" stroke="#c5c28c" fill="none" stroke-width="1.4"><path d="M0 5h115q20 0 22 -10t-16 -10h-10q-22 0-22-9t18-10h140m-180 29h54m-8 -19h87m-56 19h35q25 0 25 11t-17 11H80"/></g>
+</defs>
+
+<path fill="url(#wash)" d="M0 130l26 16 12-2 26 23 11 3 31 47 20 9 40 45 58-29 20 4 56-39 37 40 20-3 20 29 84 57H0Z"/>
+<path fill="url(#wash)" d="M0 202l22-13 48 58 12-2 39 32 24-4 37 23 82-17 33 19 23-3 39 34 120 49H0Z"/>
+<path fill="#092d29" opacity=".38" d="M0 245l34 42 34 7 22 39 59 57 85 23 56 79 198 94L0 610Z"/>
+<g stroke="#d5c787" fill="none" opacity=".4"><path d="M0 208l22-19 48 58 12-2 39 32 24-4 37 23m38-55 17 11 61-45 30 34M0 248l34 39 34 8 22 38m-63-60 12 20 25 5 20 42"/><path d="M123 148q14 0 21 8 4-15 24-17m63 40q9-2 15 4 4-10 17-13m-50-2q6-1 11 4 2-8 12-10" stroke-width="3"/></g>
+<g opacity=".27"><use href="#mist" x="27" y="264"/><use href="#mist" x="114" y="503"/><use href="#mist" x="1157" y="358"/><use href="#mist" x="1002" y="568"/></g>
+<g opacity=".25" transform="translate(1430 46) scale(-1 1)">
+<path stroke="#a4c9a9" fill="none" d="M-15 -36Q110 75 185 187T319 316M133 114Q72 113 16 178M186 187Q127 197 99 260M209 213Q289 175 366 215" stroke-width="4"/>
+<use href="#branch" transform="translate(191 194) rotate(100) scale(.8)"/><use href="#branch" transform="translate(221 206) rotate(10) scale(.8)"/><use href="#branch" transform="translate(133 116) rotate(150) scale(.78)"/><use href="#branch" transform="translate(87 58) rotate(12) scale(1.15)"/><use href="#branch" transform="translate(283 278) rotate(50) scale(.62)"/>
+</g><g opacity=".16"><use href="#branch" transform="translate(1400 520) rotate(-140)"/><use href="#branch" transform="translate(8 555) rotate(-32)"/></g>
+</svg>

@@ -1,0 +1,4 @@
+{
+ "priority": ["gomoku","reversi","chinese-checkers","ludo","jungle","checkers","connect4","doudizhu","guandan","sudoku"],
+ "classic":["four-army","banqi","klotski","backgammon","shogi","janggi","mancala","morris","hex","tractor","bridge","hearts","solitaire","spider","freecell","minesweeper","tangram","sokoban","hanoi","tictactoe"]
+}

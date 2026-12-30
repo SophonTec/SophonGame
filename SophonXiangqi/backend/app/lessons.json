@@ -1,0 +1,212 @@
+[
+  {
+    "id": "board",
+    "title": "棋盘与九宫",
+    "section": "规则入门",
+    "goal": "把 h2 的红炮平移到 e2，试着走出中炮。",
+    "initial_fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w - - 0 1",
+    "side_to_move": "w",
+    "accepted_lines": [
+      [
+        "h2e2"
+      ]
+    ],
+    "explanation": [
+      "象棋有九路十行，棋子放在交叉点上。红方先走。",
+      "河界分开双方阵地，两侧带斜线的九宫是将帅和士仕活动的范围。"
+    ],
+    "feedback": "炮没有吃子时沿直线移动，不能越过棋子。",
+    "difficulty": "入门",
+    "source_license": "Sophon original educational position; project-owned",
+    "ruleset": "sophon-xiangqi-v1"
+  },
+  {
+    "id": "rook",
+    "title": "车行直线",
+    "section": "规则入门",
+    "goal": "用 a0 的红车吃掉 a6 的黑马。",
+    "initial_fen": "5k3/9/9/n8/9/9/9/9/9/R2K5 w - - 0 1",
+    "side_to_move": "w",
+    "accepted_lines": [
+      [
+        "a0a6"
+      ]
+    ],
+    "explanation": [
+      "车沿横线或竖线移动，距离不限，不能越子。",
+      "吃子和普通移动使用相同路线。"
+    ],
+    "feedback": "a 线上没有其他棋子，红车可以直达 a6 吃马。",
+    "difficulty": "入门",
+    "source_license": "Sophon original educational position; project-owned",
+    "ruleset": "sophon-xiangqi-v1"
+  },
+  {
+    "id": "horse",
+    "title": "马走日，留意马腿",
+    "section": "规则入门",
+    "goal": "b1 有红车蹩马腿。把 b0 的红马走到 d1。",
+    "initial_fen": "5k3/9/9/9/9/9/9/9/1R7/1N1K5 w - - 0 1",
+    "side_to_move": "w",
+    "accepted_lines": [
+      [
+        "b0d1"
+      ]
+    ],
+    "explanation": [
+      "马走“日”字，每次先沿一个方向走一格，再斜走一格。",
+      "第一步的相邻交叉点被棋子占住时，这个方向就被蹩马腿。"
+    ],
+    "feedback": "b1 的红车阻挡向上的马步；c0 为空，向右跳到 d1 不受阻挡。",
+    "difficulty": "入门",
+    "source_license": "Sophon original educational position; project-owned",
+    "ruleset": "sophon-xiangqi-v1"
+  },
+  {
+    "id": "elephant",
+    "title": "相飞田，不过河",
+    "section": "规则入门",
+    "goal": "把 c0 的红相飞到 a2。d1 的红马挡住了另一侧的相眼。",
+    "initial_fen": "5k3/9/9/9/9/9/9/9/3N5/2BK5 w - - 0 1",
+    "side_to_move": "w",
+    "accepted_lines": [
+      [
+        "c0a2"
+      ]
+    ],
+    "explanation": [
+      "相象斜走两格，形成“田”字。中间一点有棋子时不能走。",
+      "相象不能过河。红相留在红方一侧，黑象留在黑方一侧。"
+    ],
+    "feedback": "b1 相眼为空，红相可以走到 a2；d1 的棋子会挡住 c0→e2。",
+    "difficulty": "入门",
+    "source_license": "Sophon original educational position; project-owned",
+    "ruleset": "sophon-xiangqi-v1"
+  },
+  {
+    "id": "cannon",
+    "title": "炮要隔子才能吃",
+    "section": "规则入门",
+    "goal": "借 a3 的红兵作炮架，用 a0 红炮吃掉 a6 黑车。",
+    "initial_fen": "5k3/9/9/r8/9/9/P8/9/9/C2K5 w - - 0 1",
+    "side_to_move": "w",
+    "accepted_lines": [
+      [
+        "a0a6"
+      ]
+    ],
+    "explanation": [
+      "炮不吃子时像车一样走直线，不能越子。",
+      "炮吃子时，与目标之间必须恰好隔着一个棋子。炮架可以是任意一方的棋子。"
+    ],
+    "feedback": "a3 红兵是唯一的炮架，所以炮可以吃掉 a6 黑车。",
+    "difficulty": "入门",
+    "source_license": "Sophon original educational position; project-owned",
+    "ruleset": "sophon-xiangqi-v1"
+  },
+  {
+    "id": "palace",
+    "title": "将帅与士仕",
+    "section": "规则入门",
+    "goal": "把 e1 的红仕斜走到 f2。",
+    "initial_fen": "5k3/9/9/9/9/9/9/9/4A4/3K5 w - - 0 1",
+    "side_to_move": "w",
+    "accepted_lines": [
+      [
+        "e1f2"
+      ]
+    ],
+    "explanation": [
+      "将帅每次横或竖走一格，不能离开九宫。士仕每次斜走一格，也必须留在九宫。",
+      "两位将帅不能在同一路上直接相对，中间必须有棋子阻挡。"
+    ],
+    "feedback": "e1 和 f2 都在九宫内，红仕斜走一格符合规则。",
+    "difficulty": "入门",
+    "source_license": "Sophon original educational position; project-owned",
+    "ruleset": "sophon-xiangqi-v1"
+  },
+  {
+    "id": "soldier",
+    "title": "过河兵可以平走",
+    "section": "规则入门",
+    "goal": "a5 的红兵已经过河，把它平移到 b5。",
+    "initial_fen": "5k3/9/9/9/P8/9/9/9/9/3K5 w - - 0 1",
+    "side_to_move": "w",
+    "accepted_lines": [
+      [
+        "a5b5"
+      ]
+    ],
+    "explanation": [
+      "兵卒每次走一格，过河之前只能向前。",
+      "过河以后可以向前或左右平走，始终不能后退。兵卒不会升变。"
+    ],
+    "feedback": "a5 已经越过河界，红兵现在可以平移到 b5。",
+    "difficulty": "入门",
+    "source_license": "Sophon original educational position; project-owned",
+    "ruleset": "sophon-xiangqi-v1"
+  },
+  {
+    "id": "check",
+    "title": "将军时先解将",
+    "section": "战术启蒙",
+    "goal": "黑车在 d5 将军。把 d0 的红帅移到 e0。",
+    "initial_fen": "5k3/9/9/9/3r5/9/9/9/9/3K5 w - - 0 1",
+    "side_to_move": "w",
+    "accepted_lines": [
+      [
+        "d0e0"
+      ]
+    ],
+    "explanation": [
+      "受到将军时，要先让自己的将帅恢复安全。",
+      "可以移动将帅、吃掉将军棋子，或挡住攻击路线。马与炮的攻击还要注意马腿和炮架。"
+    ],
+    "feedback": "e0 不在黑车控制的 d 路上，也没有让将帅照面。",
+    "difficulty": "基础",
+    "source_license": "Sophon original educational position; project-owned",
+    "ruleset": "sophon-xiangqi-v1"
+  },
+  {
+    "id": "endgame",
+    "title": "残局中的封锁",
+    "section": "战术启蒙",
+    "goal": "把 f7 的红车走到 f8，先控制黑将的右翼。",
+    "initial_fen": "4k4/3R3N1/5R3/9/9/9/9/9/9/3K5 w - - 0 1",
+    "side_to_move": "w",
+    "accepted_lines": [
+      [
+        "f7f8"
+      ]
+    ],
+    "explanation": [
+      "先确认将军，再检查对手的每个逃点与吃子、挡子机会。",
+      "象棋中，无合法着法也会判负，即使没有被将军，这叫困毙。"
+    ],
+    "feedback": "两辆红车分别控制 d9、f9，并控制 e8。黑将没有合法着法，虽未被将军，也会因困毙判负。",
+    "difficulty": "基础",
+    "source_license": "Sophon original educational position; project-owned",
+    "ruleset": "sophon-xiangqi-v1"
+  },
+  {
+    "id": "mate",
+    "title": "车马配合将死",
+    "section": "战术启蒙",
+    "goal": "把 f8 的红车走到 e8，完成将死。",
+    "initial_fen": "4k4/3R1R1N1/9/9/9/9/9/9/9/3K5 w - - 0 1",
+    "side_to_move": "w",
+    "accepted_lines": [
+      [
+        "f8e8"
+      ]
+    ],
+    "explanation": [
+      "先确认将军，再检查对手的每个逃点与吃子、挡子机会。",
+      "象棋中，无合法着法也会判负，即使没有被将军，这叫困毙。"
+    ],
+    "feedback": "e8 的车将军并受 d8 红车保护。d9 被车控制，f9 被马控制，黑将无路可走。",
+    "difficulty": "基础",
+    "source_license": "Sophon original educational position; project-owned",
+    "ruleset": "sophon-xiangqi-v1"
+  }
+]

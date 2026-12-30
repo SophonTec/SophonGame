@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f8f6ef" />
+    <title>智子桌游 · 游戏大厅 | Sophon Board Games</title>
+    <meta
+      name="description"
+      content="智子桌游，在线与 AI 对弈，玩纸牌，挑战益智游戏。Play board games, cards and puzzles in Chinese or English."
+    />
+    <link rel="icon" href="/mark.svg" />
+    <link
+      rel="preload"
+      href="/display.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <div class="brand">
+          <img src="/mark.svg" width="40" height="44" alt="" />
+          <div>
+            <b data-en="Sophon Board Games">智子桌游</b
+            ><small aria-hidden="true">SOPHON BOARD GAMES</small>
+          </div>
+        </div>
+        <div class="locale" role="group" aria-label="语言 / Language" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" />
+            <ellipse cx="12" cy="12" rx="4.2" ry="9.5" />
+            <path d="M2.5 12h19" />
+          </svg>
+          <button lang="zh-CN" data-lang="zh" aria-pressed="true">中文</button
+          ><span aria-hidden="true">/</span>
+          <button lang="en" data-lang="en" aria-pressed="false">English</button>
+        </div>
+        <button type="button" id="player" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg><span data-en="Sign up / Log in">注册 / 登录</span><span data-en="Account">我的账户</span></button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="title">
+        <h1 data-en="Game Room">游戏大厅</h1>
+        <button id="random" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M3 6h2.7C10.8 6 13 18 18 18h3m-3-3 3 3-3 3M3 18h2.7c1.6 0 2.9-1.25 4.15-3M14.1 9C15.3 7.3 16.6 6 18 6h3m-3 3 3-3-3-3"
+            />
+          </svg>
+          <span data-en="Surprise me">随机选一款</span>
+        </button>
+      </div>
+      <nav hidden id="filter">
+        <button hidden id="standings" data-en="Player ratings">玩家排名</button>
+        <button data-view="all" data-en="All">全部游戏</button
+        ><button data-view="board" data-en="Boards">棋类</button
+        ><button data-view="cards" data-en="Cards & Tiles">牌类</button
+        ><button data-view="puzzles" data-en="Puzzles">益智</button
+        ><button data-view="fav" data-en="Favorites">我的收藏</button
+        ><button data-view="recent" data-en="Recent">最近玩过</button>
+      </nav>
+      <p
+        hidden
+        id="empty"
+        data-en="No games here yet. Play a game or select a star to save it."
+      >
+        这里还没有游戏。打开游戏或点星标收藏后，就能在这里找到它。
+      </p>
+      <div class="games">
+        <div class="slot">
+          <a class="card xiangqi" href="https://xiangqi.sophontex.com/?lang=zh">
+            <img
+              width="1200"
+              height="750"
+              src="/xiangqi.webp"
+              alt=""
+              fetchpriority="high"
+            />
+            <h2 data-en="Xiangqi">中国象棋</h2>
+            <span class="subtitle" lang="en">Xiangqi</span>
+            <span class="enter" data-en="Play">进入游戏</span>
+          </a>
+        </div>
+        <div class="slot">
+          <a class="card go" href="https://go.sophontex.com/?lang=zh">
+            <img
+              width="1200"
+              height="750"
+              src="/go.webp"
+              alt=""
+              fetchpriority="high"
+            />
+            <h2 data-en="Go">围棋</h2>
+            <span class="subtitle" lang="en">Go</span>
+            <span class="enter" data-en="Play">进入游戏</span>
+          </a>
+        </div>
+        <div class="slot">
+          <a class="card chess" href="https://chess.sophontex.com/?lang=zh">
+            <img width="1200" height="750" src="/chess.webp" alt="" />
+            <h2 data-en="Chess">国际象棋</h2>
+            <span class="subtitle" lang="en">Chess</span>
+            <span class="enter" data-en="Play">进入游戏</span>
+          </a>
+        </div>
+        <div class="slot">
+          <a
+            class="card mahjong"
+            data-group="cards"
+            href="https://mahjong.sophontex.com/?lang=zh"
+          >
+            <img width="1200" height="750" src="/mahjong.webp" alt="" />
+            <h2 data-en="Mahjong">麻将</h2>
+            <span class="subtitle" lang="en">Mahjong</span>
+            <span class="enter" data-en="Play">进入游戏</span>
+          </a>
+        </div>
+        <div class="slot">
+          <a class="card army" href="https://army-chess.sophontex.com/?lang=zh">
+            <img width="1200" height="750" src="/army-chess.webp" alt="" />
+            <h2 data-en="Army Chess">军棋</h2>
+            <span class="subtitle" lang="en">Army Chess</span>
+            <span class="enter" data-en="Play">进入游戏</span>
+          </a>
+        </div>
+        <div class="slot">
+          <a
+            class="card art0"
+            data-group="board"
+            href="https://gomoku.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/gomoku.webp" alt="" />
+            <h2 data-en="Gomoku">五子棋</h2>
+            <span class="subtitle" lang="en">Gomoku</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art1"
+            data-group="board"
+            href="https://reversi.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/reversi.webp" alt="" />
+            <h2 data-en="Reversi">黑白棋</h2>
+            <span class="subtitle" lang="en">Reversi</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art2 long"
+            data-group="board"
+            href="https://chinese-checkers.sophontex.com/?lang=zh"
+            ><img
+              width="1000"
+              height="625"
+              src="/chinese-checkers.webp"
+              alt=""
+            />
+            <h2 data-en="Chinese Checkers">跳棋</h2>
+            <span class="subtitle" lang="en">Chinese Checkers</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art3 long"
+            data-group="board"
+            href="https://ludo.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/ludo.webp" alt="" />
+            <h2 data-en="Aeroplane Chess">飞行棋</h2>
+            <span class="subtitle" lang="en">Aeroplane Chess</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art4"
+            data-group="board"
+            href="https://jungle.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/jungle.webp" alt="" />
+            <h2 data-en="Jungle">斗兽棋</h2>
+            <span class="subtitle" lang="en">Jungle</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art5 long"
+            data-group="board"
+            href="https://checkers.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/checkers.webp" alt="" />
+            <h2 data-en="International Draughts">国际跳棋</h2>
+            <span class="subtitle" lang="en">International Draughts</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art6"
+            data-group="board"
+            href="https://connect4.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/connect4.webp" alt="" />
+            <h2 data-en="Four in a Row">四子连珠</h2>
+            <span class="subtitle" lang="en">Four in a Row</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art7"
+            data-group="cards"
+            href="https://doudizhu.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/doudizhu.webp" alt="" />
+            <h2 data-en="Dou Dizhu">斗地主</h2>
+            <span class="subtitle" lang="en">Dou Dizhu</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art8"
+            data-group="cards"
+            href="https://guandan.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/guandan.webp" alt="" />
+            <h2 data-en="Guandan">掼蛋</h2>
+            <span class="subtitle" lang="en">Guandan</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art9"
+            data-group="puzzles"
+            href="https://sudoku.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/sudoku.webp" alt="" />
+            <h2 data-en="Sudoku">数独</h2>
+            <span class="subtitle" lang="en">Sudoku</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art10 long"
+            data-group="board"
+            href="https://four-army.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/four-army.webp" alt="" />
+            <h2 data-en="Four-Player Army Chess">四国军棋</h2>
+            <span class="subtitle" lang="en">Four-Player Army Chess</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art11"
+            data-group="board"
+            href="https://banqi.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/banqi.webp" alt="" />
+            <h2 data-en="Banqi">暗棋</h2>
+            <span class="subtitle" lang="en">Banqi</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art12"
+            data-group="puzzles"
+            href="https://klotski.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/klotski.webp" alt="" />
+            <h2 data-en="Klotski">华容道</h2>
+            <span class="subtitle" lang="en">Klotski</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art13"
+            data-group="board"
+            href="https://backgammon.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/backgammon.webp" alt="" />
+            <h2 data-en="Backgammon">西洋双陆棋</h2>
+            <span class="subtitle" lang="en">Backgammon</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art14"
+            data-group="board"
+            href="https://shogi.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/shogi.webp" alt="" />
+            <h2 data-en="Shogi">日本将棋</h2>
+            <span class="subtitle" lang="en">Shogi</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art15"
+            data-group="board"
+            href="https://janggi.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/janggi.webp" alt="" />
+            <h2 data-en="Janggi">韩国将棋</h2>
+            <span class="subtitle" lang="en">Janggi</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art16"
+            data-group="board"
+            href="https://mancala.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/mancala.webp" alt="" />
+            <h2 data-en="Mancala">播棋</h2>
+            <span class="subtitle" lang="en">Mancala</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art17 long"
+            data-group="board"
+            href="https://morris.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/morris.webp" alt="" />
+            <h2 data-en="Nine Men's Morris">九子棋</h2>
+            <span class="subtitle" lang="en">Nine Men's Morris</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art18"
+            data-group="board"
+            href="https://hex.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/hex.webp" alt="" />
+            <h2 data-en="Hex">六角棋</h2>
+            <span class="subtitle" lang="en">Hex</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art19"
+            data-group="cards"
+            href="https://tractor.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/tractor.webp" alt="" />
+            <h2 data-en="Tractor">升级</h2>
+            <span class="subtitle" lang="en">Tractor</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art20"
+            data-group="cards"
+            href="https://bridge.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/bridge.webp" alt="" />
+            <h2 data-en="Bridge">桥牌</h2>
+            <span class="subtitle" lang="en">Bridge</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art21"
+            data-group="cards"
+            href="https://hearts.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/hearts.webp" alt="" />
+            <h2 data-en="Hearts">红心大战</h2>
+            <span class="subtitle" lang="en">Hearts</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art22"
+            data-group="cards"
+            href="https://solitaire.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/solitaire.webp" alt="" />
+            <h2 data-en="Klondike">纸牌接龙</h2>
+            <span class="subtitle" lang="en">Klondike</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art23 long"
+            data-group="cards"
+            href="https://spider.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/spider.webp" alt="" />
+            <h2 data-en="Spider Solitaire">蜘蛛纸牌</h2>
+            <span class="subtitle" lang="en">Spider Solitaire</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art24"
+            data-group="cards"
+            href="https://freecell.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/freecell.webp" alt="" />
+            <h2 data-en="FreeCell">空当接龙</h2>
+            <span class="subtitle" lang="en">FreeCell</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art25"
+            data-group="puzzles"
+            href="https://minesweeper.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/minesweeper.webp" alt="" />
+            <h2 data-en="Minesweeper">扫雷</h2>
+            <span class="subtitle" lang="en">Minesweeper</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art26"
+            data-group="puzzles"
+            href="https://tangram.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/tangram.webp" alt="" />
+            <h2 data-en="Tangram">七巧板</h2>
+            <span class="subtitle" lang="en">Tangram</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art27"
+            data-group="puzzles"
+            href="https://sokoban.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/sokoban.webp" alt="" />
+            <h2 data-en="Sokoban">推箱子</h2>
+            <span class="subtitle" lang="en">Sokoban</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art28 long"
+            data-group="puzzles"
+            href="https://hanoi.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/hanoi.webp" alt="" />
+            <h2 data-en="Tower of Hanoi">汉诺塔</h2>
+            <span class="subtitle" lang="en">Tower of Hanoi</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+        <div class="slot">
+          <a
+            class="card art29"
+            data-group="board"
+            href="https://tictactoe.sophontex.com/?lang=zh"
+            ><img width="1000" height="625" src="/tictactoe.webp" alt="" />
+            <h2 data-en="Tic-Tac-Toe">井字棋</h2>
+            <span class="subtitle" lang="en">Tic-Tac-Toe</span
+            ><span class="enter" data-en="Play">进入游戏</span></a
+          >
+        </div>
+      </div>
+    </main>
+    <dialog id="account"></dialog>
+    <dialog id="results"></dialog>
+    <footer class="wrap"><span>SophonTex</span></footer>
+  </body>
+</html>

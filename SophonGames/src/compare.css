@@ -1,0 +1,75 @@
+.odds {
+  font:
+    500 14px/1.45 system-ui,
+    sans-serif;
+  text-align: left;
+  border-radius: 15px;
+  color: #174538;
+  background: #fffcf0;
+  padding: 14px;
+  box-shadow: 0 4px 16px #0a282517;
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+.odds .odds-head,
+.odds button[data-option] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.odds .odds-head {
+  font-weight: 700;
+  font-size: 15px;
+}
+.odds button[data-option] {
+  height: auto;
+  min-height: 40px;
+  padding: 8px 10px;
+  width: 100%;
+  margin: 0;
+  background: #edf2e5;
+  color: #194233;
+  border: 1px solid #d4dfce;
+  border-radius: 9px;
+  text-align: left;
+  font: 600 14px/1.35 system-ui;
+  white-space: normal;
+}
+.odds button[data-option]:hover,
+.odds button[data-option]:focus-visible {
+  background: #f8e5b0;
+  color: #264034;
+}
+.odds button[data-option] b {
+  overflow-wrap: anywhere;
+}
+.odds span {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
+}
+.odds small {
+  display: block;
+  font-size: 12px;
+  color: #56675b;
+  font-weight: 400;
+}
+a[data-league] {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 700;
+  text-decoration: none;
+  color: inherit;
+}
+a[data-league]::before {
+  content: "♜";
+  color: #c18934;
+}
+a[data-league]:hover {
+  text-decoration: underline;
+}

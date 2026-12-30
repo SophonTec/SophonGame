@@ -1,0 +1,71 @@
+a.room-join {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 20px;
+  padding: 6px 12px;
+  min-height: 32px;
+  background: #1c5647;
+  color: #fffdf4;
+  text-decoration: none;
+  font:
+    600 13px/1.35 system-ui,
+    sans-serif;
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+a.room-join:hover {
+  background: #113e33;
+  color: white;
+  text-decoration: underline;
+}
+a.room-join:focus-visible {
+  outline: 3px solid #d79a39;
+  outline-offset: 2px;
+}
+a.room-join span:last-child,
+html:is([data-player="guardian"], [data-player="student"])
+  a.room-join
+  span:first-child {
+  display: none;
+}
+html:is([data-player="guardian"], [data-player="student"])
+  a.room-join
+  span:last-child {
+  display: inline;
+}
+@media (max-width: 540px) {
+  a.room-join {
+    font-size: 12px;
+    min-height: 30px;
+    padding: 5px 8px;
+  }
+}
+.standalone:has(.room-join) .header-actions {
+  gap: 12px;
+}
+@media (max-width: 540px) {
+  .standalone:has(.room-join) .header-actions {
+    gap: 6px;
+  }
+  .standalone .language-switch button {
+    padding-inline: 2px;
+  }
+}
+@media (max-width: 385px) {
+  .standalone .brand span:not(:last-child) {
+    display: none;
+  }
+  .standalone a.room-join {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 355px) {
+  .topbar.standalone .brand {
+    font-size: 16px;
+  }
+  .topbar.standalone .brand-stones {
+    display: none;
+  }
+}

@@ -1,0 +1,35 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { league, games } from "../deploy/league.mjs";
+import { digest } from "../deploy/account.mjs";
+import { DatabaseSync } from "node:sqlite";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+test("Home uses the standalone student record and scopes match writes", t => {
+  const dir = mkdtempSync(join(tmpdir(),"room-"));
+  t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  const path = join(dir,"test.db");
+  const {student} = league(path);
+  const a = {householdId:"family",studentId:"first",game:"go"};
+  const b = {...a,studentId:"second"};
+  const db = new DatabaseSync(path);
+  db.prepare("INSERT INTO players(owner,game,alias,elo) VALUES(?,?,?,?)").run(digest("student:family:first"),"go","ABCD",1250);
+  db.close();
+  const {scope,me} = student(a).value;
+  assert.equal(me.elo,1250);
+  const body = {scope,nonce:crypto.randomUUID(),result:1,level:1};
+  assert.equal(student({...a,body}).status,200);
+  assert.equal(student({...a,body}).value.me.w,1);
+  assert.equal(student({...b,body}).status,409);
+  assert.equal(student({...a,householdId:"other",body}).status,409);
+  assert.equal(student({...a,game:"chess",body}).status,409);
+  assert.equal(student({...a,game:"sokoban"}).status,404);
+  assert.equal(student({...a,body:{scope,listed:true}}).value.me.rank,1);
+  const summary = student({...a,game:"boardgame"}).value;
+  assert.equal(Object.keys(summary.ratings).length,games.length);
+  assert.equal(summary.ratings.go,student(a).value.me.elo);
+  assert.equal(student({...b,game:"boardgame"}).value.ratings.go,1200);
+  assert.equal(student({...a,studentId:null}).status,400);
+});

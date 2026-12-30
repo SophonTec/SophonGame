@@ -1,0 +1,57 @@
+[
+  {
+    "name": "react",
+    "version": "19.3.1",
+    "license": "MIT"
+  },
+  {
+    "name": "react-dom",
+    "version": "19.3.1",
+    "license": "MIT"
+  },
+  {
+    "name": "@fontsource/instrument-sans",
+    "version": "5.3.0",
+    "license": "OFL-1.1"
+  },
+  {
+    "name": "vite",
+    "version": "7.3.8",
+    "license": "MIT"
+  },
+  {
+    "name": "typescript",
+    "version": "5.9.3",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "@vitejs/plugin-react",
+    "version": "5.2.0",
+    "license": "MIT"
+  },
+  {
+    "name": "chess",
+    "version": "1.11.2",
+    "license": "GPL-3.0+"
+  },
+  {
+    "name": "fastapi",
+    "version": "0.165.0",
+    "license": "MIT"
+  },
+  {
+    "name": "uvicorn",
+    "version": "0.54.0",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "starlette",
+    "version": "1.10.0",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "pydantic",
+    "version": "2.14.4",
+    "license": "MIT"
+  }
+]

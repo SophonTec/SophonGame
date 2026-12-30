@@ -1,0 +1,254 @@
+[
+  {
+    "id": "orientation",
+    "title": "认识棋盘",
+    "section": "规则入门",
+    "goal": "把 e2 的白兵走到 e4，迈出第一步。",
+    "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "side_to_move": "w",
+    "accepted_lines": [
+      [
+        "e2e4"
+      ]
+    ],
+    "explanation": [
+      "棋盘有 8 行 8 列。白方视角的右下角 h1 是浅色格，a1 是深色格。",
+      "字母 a–h 表示列，数字 1–8 表示行。白方先走，后放在与自己颜色相同的格子上。"
+    ],
+    "feedback": "白兵从起始位置可以前进两格，前方两格都必须没有棋子。",
+    "difficulty": "入门",
+    "source_license": "Sophon original educational position; project-owned",
+    "ruleset": "standard-chess-v1"
+  },
+  {
+    "id": "rook",
+    "title": "车走直线",
+    "section": "规则入门",
+    "goal": "用 a1 的车吃掉 a6 的黑马。",
+    "initial_fen": "7k/8/n7/8/8/8/8/R5K1 w - - 0 1",
+    "side_to_move": "w",
+    "accepted_lines": [
+      [
+        "a1a6"
+      ]
+    ],
+    "explanation": [
+      "车沿横线或竖线移动，途中不能越过棋子。",
+      "落点有对方棋子时可以吃掉它；不能落到己方棋子上。"
+    ],
+    "feedback": "车沿 a 线前进，吃掉了 a6 的黑马。",
+    "difficulty": "入门",
+    "source_license": "Sophon original educational position; project-owned",
+    "ruleset": "standard-chess-v1"
+  },
+  {
+    "id": "bishop",
+    "title": "象走斜线",
+    "section": "规则入门",
+    "goal": "用 c1 的象吃掉 g5 的黑车。",
+    "initial_fen": "7k/8/8/6r1/8/8/8/2B3K1 w - - 0 1",
+    "side_to_move": "w",
+    "accepted_lines": [
+      [
+        "c1g5"
+      ]
+    ],
+    "explanation": [
+      "象只走斜线，也不能越子。",
+      "一只象始终停留在同一种颜色的格子上。"
+    ],
+    "feedback": "从 c1 到 g5 是一条没有阻挡的斜线。",
+    "difficulty": "入门",
+    "source_license": "Sophon original educational position; project-owned",
+    "ruleset": "standard-chess-v1"
+  },
+  {
+    "id": "knight",
+    "title": "马的跳跃",
+    "section": "规则入门",
+    "goal": "用 b1 的马吃掉 c3 的黑兵。",
+    "initial_fen": "7k/8/8/8/8/2p5/PP6/1N4K1 w - - 0 1",
+    "side_to_move": "w",
+    "accepted_lines": [
+      [
+        "b1c3"
+      ]
+    ],
+    "explanation": [
+      "马走两格再向侧面一格，形成字母 L。",
+      "国际象棋的马可以跳过其他棋子，没有“蹩马腿”的限制。"
+    ],
+    "feedback": "马越过身边棋子，跳到 c3 吃掉黑兵。",
+    "difficulty": "入门",
+    "source_license": "Sophon original educational position; project-owned",
+    "ruleset": "standard-chess-v1"
+  },
+  {
+    "id": "queen",
+    "title": "后的路线",
+    "section": "规则入门",
+    "goal": "用 d1 的后吃掉 h5 的黑车。",
+    "initial_fen": "6k1/8/8/7r/8/8/8/3Q2K1 w - - 0 1",
+    "side_to_move": "w",
+    "accepted_lines": [
+      [
+        "d1h5"
+      ]
+    ],
+    "explanation": [
+      "后结合车和象的走法，可以沿横、竖、斜线移动。",
+      "后也不能越子。强大的棋子同样需要注意对手的攻击。"
+    ],
+    "feedback": "后沿 d1–h5 的斜线吃车。",
+    "difficulty": "入门",
+    "source_license": "Sophon original educational position; project-owned",
+    "ruleset": "standard-chess-v1"
+  },
+  {
+    "id": "king",
+    "title": "王的安全",
+    "section": "规则入门",
+    "goal": "把 e1 的王移动到 f1，离开黑车控制的 e 线。",
+    "initial_fen": "4r2k/8/8/8/8/8/8/4K3 w - - 0 1",
+    "side_to_move": "w",
+    "accepted_lines": [
+      [
+        "e1f1"
+      ]
+    ],
+    "explanation": [
+      "王每次移动一格，可以横、竖、斜走。",
+      "王不能进入对方控制的格子，两王也不能相邻。被将军时必须先解除将军。"
+    ],
+    "feedback": "f1 不在黑车控制的 e 线上，这一步解除了将军。",
+    "difficulty": "入门",
+    "source_license": "Sophon original educational position; project-owned",
+    "ruleset": "standard-chess-v1"
+  },
+  {
+    "id": "pawn-capture",
+    "title": "兵的吃子",
+    "section": "规则入门",
+    "goal": "用 e4 的白兵吃掉 d5 的黑兵。",
+    "initial_fen": "7k/8/8/3p4/4P3/8/8/6K1 w - - 0 1",
+    "side_to_move": "w",
+    "accepted_lines": [
+      [
+        "e4d5"
+      ]
+    ],
+    "explanation": [
+      "兵向前走，向前方斜一格吃子，不能后退。",
+      "起始位置可以选择前进一格或两格；走过之后只能前进一格。"
+    ],
+    "feedback": "兵从 e4 斜向 d5 吃子。兵的移动路线和吃子路线不同。",
+    "difficulty": "入门",
+    "source_license": "Sophon original educational position; project-owned",
+    "ruleset": "standard-chess-v1"
+  },
+  {
+    "id": "castling",
+    "title": "王车易位",
+    "section": "规则入门",
+    "goal": "完成白方短易位：把王从 e1 走到 g1。",
+    "initial_fen": "4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1",
+    "side_to_move": "w",
+    "accepted_lines": [
+      [
+        "e1g1"
+      ]
+    ],
+    "explanation": [
+      "王和参与易位的车都不能移动过，中间不能有棋子。",
+      "王当前不能被将军，也不能经过或进入受攻击的格子。操作王即可完成易位，车会一起移动。"
+    ],
+    "feedback": "王到了 g1，h1 的车自动到了 f1。",
+    "difficulty": "入门",
+    "source_license": "Sophon original educational position; project-owned",
+    "ruleset": "standard-chess-v1"
+  },
+  {
+    "id": "promotion",
+    "title": "兵的升变",
+    "section": "规则入门",
+    "goal": "把 a7 的兵走到 a8，并选择升变为后。",
+    "initial_fen": "7k/P7/8/8/8/8/8/7K w - - 0 1",
+    "side_to_move": "w",
+    "accepted_lines": [
+      [
+        "a7a8q"
+      ]
+    ],
+    "explanation": [
+      "兵到达最远一行时，必须升变成后、车、象或马。",
+      "不必选择曾经被吃掉的棋子；有时升变为马等棋子更有用。"
+    ],
+    "feedback": "你选择了后。实际对局中四种升变都可以选择。",
+    "difficulty": "入门",
+    "source_license": "Sophon original educational position; project-owned",
+    "ruleset": "standard-chess-v1"
+  },
+  {
+    "id": "fork",
+    "title": "一次攻击两个目标",
+    "section": "战术启蒙",
+    "goal": "把 e5 的马跳到 f7，同时将军并攻击 h8 的车。",
+    "initial_fen": "3k3r/8/8/4N3/8/8/8/6K1 w - - 0 1",
+    "side_to_move": "w",
+    "accepted_lines": [
+      [
+        "e5f7"
+      ]
+    ],
+    "explanation": [
+      "“捉双”是一次落子同时制造两个威胁。",
+      "先找将军着，再看看同一棋子是否也攻击了其他目标。"
+    ],
+    "feedback": "f7 的马同时攻击 d8 的王和 h8 的车。先将军会迫使对手回应。",
+    "difficulty": "基础",
+    "source_license": "Sophon original educational position; project-owned",
+    "ruleset": "standard-chess-v1"
+  },
+  {
+    "id": "mate",
+    "title": "用后完成将死",
+    "section": "战术启蒙",
+    "goal": "把 g6 的后走到 g7，完成将死。",
+    "initial_fen": "7k/8/5KQ1/8/8/8/8/8 w - - 0 1",
+    "side_to_move": "w",
+    "accepted_lines": [
+      [
+        "g6g7"
+      ]
+    ],
+    "explanation": [
+      "将死是王正在被将军，而且没有任何合法着法可以解除。",
+      "后与王配合时，先留意后是否受到己方王保护，避免把将死变成逼和。"
+    ],
+    "feedback": "g7 的后得到 f6 白王的保护。黑王无法逃离、挡住或吃掉将军棋子，形成将死。",
+    "difficulty": "基础",
+    "source_license": "Sophon original educational position; project-owned",
+    "ruleset": "standard-chess-v1"
+  },
+  {
+    "id": "en-passant",
+    "title": "吃过路兵",
+    "section": "战术启蒙",
+    "goal": "黑兵刚从 d7 前进到 d5。用 e5 白兵吃过路兵到 d6。",
+    "initial_fen": "7k/8/8/3pP3/8/8/8/K7 w - d6 0 2",
+    "side_to_move": "w",
+    "accepted_lines": [
+      [
+        "e5d6"
+      ]
+    ],
+    "explanation": [
+      "对方兵从起始格一次前进两格，刚好经过你的兵可以攻击的格子时，可以立即吃过路兵。",
+      "机会只保留在紧接着的这一步。落点是经过的格子，而被吃的兵在旁边。"
+    ],
+    "feedback": "白兵到了 d6，d5 的黑兵被移除。",
+    "difficulty": "基础",
+    "source_license": "Sophon original educational position; project-owned",
+    "ruleset": "standard-chess-v1"
+  }
+]

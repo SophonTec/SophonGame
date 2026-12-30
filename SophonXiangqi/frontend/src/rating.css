@@ -1,0 +1,49 @@
+.practice-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 4px 0 10px;
+  font-variant-numeric: tabular-nums;
+}
+.practice-rating a {
+  border: 1px solid currentColor;
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 14px;
+  color: inherit;
+  font-weight: 650;
+  text-decoration: none;
+}
+.practice-rating a:hover {
+  text-decoration: underline;
+}
+.practice-rating small,
+.engine-odds {
+  font-size: 12px;
+  line-height: 1.5;
+  color: inherit;
+  opacity: 0.85;
+}
+.engine-odds {
+  display: block;
+  grid-column: 1/-1;
+  font-variant-numeric: tabular-nums;
+}
+.move-advice {
+  margin-bottom: 10px;
+}
+.move-advice button {
+  margin: 3px 2px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid currentColor;
+  font-size: 14px;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+}
+.move-advice button[aria-pressed="true"] {
+  background: #285d51;
+  color: #fff;
+}
